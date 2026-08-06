@@ -1,0 +1,22 @@
+# 1. 定义一个 PA 的标准模板 (Base Template)
+_pa_base: &pa_default
+  name: "PA"
+  excellent_force_range: [14.0, 22.0]
+  force_range: [12.0, 24.0]
+  temperature: 300
+  speed: 6.7
+  stability_threshold: 0.5
+
+# 2. 具体的材料条目直接继承模板，只需写“差异化”的参数
+N600GF25:
+  <<: *pa_default
+  PI_Code: "N600GF25"
+  excellent_force_range: [14.0, 24.0]
+  force_range: [14.0, 24.0]
+  
+N120CF10:
+  <<: *pa_default
+  PI_Code: "N120CF10"
+  excellent_force_range: [11.0, 22.0]
+  force_range: [11.0, 22.0]
+  temperature: 290

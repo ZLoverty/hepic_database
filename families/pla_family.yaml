@@ -40,3 +40,24 @@ L4004:
   excellent_force_range: [16.0, 23.0]
   force_range: [16.0, 23.0]
   speed: 6.2
+     
+L1034:
+  <<: *pla_default
+  PI_Code: "L1034"
+  excellent_force_range: [15.0, 17.0]
+  force_range: [15.0, 17.0]
+  temperature: 230
+  speed: 8.3
+     
+L1003:
+  <<: *pla_default
+  PI_Code: "L1003"
+  excellent_force_range: [19.0, 25.0]
+  force_range: [19.0, 25.0]
+     
+L3001:
+  <<: *pla_default
+  PI_Code: "L3001"
+  excellent_force_range: [21.0, 31.0]
+  force_range: [21.0, 31.0]
+  speed: 5.0  

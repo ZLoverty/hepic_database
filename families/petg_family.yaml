@@ -13,3 +13,11 @@ G235:
   PI_Code: "G235"
   excellent_force_range: [14.0, 24.0]
   force_range: [14.0, 24.0]
+
+G115:
+  <<: *petg_default
+  PI_Code: "G115"
+  excellent_force_range: [7.0, 10.0]
+  force_range: [7.0, 10.0]
+  temperature: 250
+  speed: 1.7
