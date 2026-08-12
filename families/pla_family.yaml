@@ -60,4 +60,18 @@ L3001:
   PI_Code: "L3001"
   excellent_force_range: [21.0, 31.0]
   force_range: [21.0, 31.0]
-  speed: 5.0  
+  speed: 5.0 
+
+L1009:
+  <<: *pla_default
+  PI_Code: "L1009"
+  excellent_force_range: [14.0, 22.0]
+  force_range: [14.0, 22.0]
+  speed: 8.3
+
+L2003:
+  <<: *pla_default
+  PI_Code: "L2003"
+  excellent_force_range: [20.0, 34.0]
+  force_range: [20.0, 34.0]
+  speed: 10.0   

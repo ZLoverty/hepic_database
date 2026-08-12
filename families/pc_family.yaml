@@ -1,0 +1,15 @@
+# 1. 定义一个 PC 的标准模板 (Base Template)
+_pc_base: &pc_default
+  name: "PC"
+  excellent_force_range: [14.0, 22.0]
+  force_range: [12.0, 24.0]
+  temperature: 270
+  speed: 3.3
+  stability_threshold: 0.5
+
+# 2. 具体的材料条目直接继承模板，只需写“差异化”的参数
+C501:
+  <<: *pc_default
+  PI_Code: "C501"
+  excellent_force_range: [8.0, 12.0]
+  force_range: [8.0, 12.0]

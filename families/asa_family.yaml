@@ -11,8 +11,8 @@ _asa_base: &asa_default
 AS300CF08:
   <<: *asa_default
   PI_Code: "AS300CF08"
-  excellent_force_range: [9, 25]
-  force_range: [9, 25]
+  excellent_force_range: [11.0, 28.0]
+  force_range: [11.0, 28.0]
   temperature: 270
   speed: 6.7
   

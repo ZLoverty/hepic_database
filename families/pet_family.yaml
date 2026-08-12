@@ -11,5 +11,12 @@ _pet_base: &pet_default
 E120GF15:
   <<: *pet_default
   PI_Code: "E120GF15"
-  excellent_force_range: [17.0, 23.0]
-  force_range: [17.0, 23.0]
+  excellent_force_range: [18.0, 27.0]
+  force_range: [18.0, 27.0]
+
+E100CF17:
+  <<: *pet_default
+  PI_Code: "E100CF17"
+  excellent_force_range: [8.0, 15.0]
+  force_range: [8.0, 15.0]
+  speed: 5.0

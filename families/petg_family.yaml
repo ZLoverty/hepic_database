@@ -21,3 +21,19 @@ G115:
   force_range: [7.0, 10.0]
   temperature: 250
   speed: 1.7
+
+G105:
+  <<: *petg_default
+  PI_Code: "G105"
+  excellent_force_range: [11.0, 17.0]
+  force_range: [11.0, 17.0]
+  temperature: 250
+  speed: 3.3
+
+G205CF08:
+  <<: *petg_default
+  PI_Code: "G205CF08"
+  excellent_force_range: [9.0, 14.0]
+  force_range: [9.0, 14.0]
+  temperature: 250
+  speed: 3.33
