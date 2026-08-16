@@ -1,0 +1,15 @@
+# 1. 定义一个 ABS 的标准模板 (Base Template)
+_abs_base: &abs_default
+  name: "ABS"
+  excellent_force_range: [14.0, 22.0]
+  force_range: [12.0, 24.0]
+  temperature: 265
+  speed: 1.7
+  stability_threshold: 0.5
+
+# 2. 具体的材料条目直接继承模板，只需写“差异化”的参数
+ABS01:
+  <<: *abs_default
+  PI_Code: "ABS01"
+  excellent_force_range: [4.0, 6.0]
+  force_range: [4.0, 6.0]

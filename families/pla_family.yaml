@@ -74,4 +74,24 @@ L2003:
   PI_Code: "L2003"
   excellent_force_range: [20.0, 34.0]
   force_range: [20.0, 34.0]
-  speed: 10.0   
+  speed: 10.0
+
+L1005:
+  <<: *pla_default
+  PI_Code: "L1005"
+  excellent_force_range: [15.0, 26.0]
+  force_range: [15.0, 26.0]
+
+L4004GF12:
+  <<: *pla_default
+  PI_Code: "L4004GF12"
+  excellent_force_range: [14.0, 18.0]
+  force_range: [14.0, 18.0]
+  speed: 5.0
+
+L2002CF:
+  <<: *pla_default
+  PI_Code: "L2002CF"
+  excellent_force_range: [11.0, 22.0]
+  force_range: [11.0, 22.0]
+  speed: 5.0      

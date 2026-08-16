@@ -37,3 +37,11 @@ G205CF08:
   force_range: [9.0, 14.0]
   temperature: 250
   speed: 3.33
+
+G115ESD:
+  <<: *petg_default
+  PI_Code: "G115ESD"
+  excellent_force_range: [9.0, 17.0]
+  force_range: [9.0, 17.0]
+  temperature: 270
+  speed: 6.7
