@@ -94,4 +94,19 @@ L2002CF:
   PI_Code: "L2002CF"
   excellent_force_range: [11.0, 22.0]
   force_range: [11.0, 22.0]
-  speed: 5.0      
+  speed: 5.0
+
+L3003:
+  <<: *pla_default
+  PI_Code: "L3003"
+  excellent_force_range: [13.0, 25.0]
+  force_range: [13.0, 25.0]
+  speed: 5.0
+
+L7002:
+  <<: *pla_default
+  PI_Code: "L7002"
+  excellent_force_range: [4.0, 9.0]
+  force_range: [4.0, 9.0]
+  temperature: 200
+  speed: 1.66        

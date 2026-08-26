@@ -13,3 +13,26 @@ SP701:
   PI_Code: "SP701"
   excellent_force_range: [12.0, 19.0]
   force_range: [12.0, 19.0]
+
+S01:
+  <<: *others_default
+  PI_Code: "S01"
+  excellent_force_range: [12.0, 18.0]
+  force_range: [12.0, 18.0] 
+  temperature: 230
+  speed: 3.33
+
+SP802C:
+  <<: *others_default
+  PI_Code: "SP802C"
+  excellent_force_range: [4.0, 12.0]
+  force_range: [4.0, 12.0] 
+  speed: 3.33
+
+S03:
+  <<: *others_default
+  PI_Code: "S03"
+  excellent_force_range: [6.0, 12.0]
+  force_range: [6.0, 12.0]
+  temperature: 270
+  speed: 5.0

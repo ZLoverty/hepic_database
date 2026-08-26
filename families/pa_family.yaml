@@ -40,3 +40,11 @@ N121CF15:
   excellent_force_range: [13.0, 21.0]
   force_range: [13.0, 21.0]
   temperature: 290
+
+N703CB:
+  <<: *pa_default
+  PI_Code: "N703CB"
+  excellent_force_range: [3.0, 5.0]
+  force_range: [3.0, 5.0]
+  temperature: 260
+  speed: 1.66
