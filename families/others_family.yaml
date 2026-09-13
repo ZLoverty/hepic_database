@@ -36,3 +36,10 @@ S03:
   force_range: [6.0, 12.0]
   temperature: 270
   speed: 5.0
+
+SU311:
+  <<: *others_default
+  PI_Code: "SU311"
+  excellent_force_range: [5.0, 7.0]
+  force_range: [5.0, 7.0]
+  speed: 1.66

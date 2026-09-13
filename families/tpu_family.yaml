@@ -1,0 +1,30 @@
+# 1. 定义一个 TPU 的标准模板 (Base Template)
+_tpu_base: &tpu_default
+  name: "TPU"
+  excellent_force_range: [14.0, 22.0]
+  force_range: [12.0, 24.0]
+  temperature: 230
+  speed: 1.66
+  stability_threshold: 0.5
+
+# 2. 具体的材料条目直接继承模板，只需写“差异化”的参数
+U0295A:
+  <<: *tpu_default
+  PI_Code: "U0295A"
+  excellent_force_range: [3.0, 8.0]
+  force_range: [3.0, 8.0]
+  speed: 2.08
+  
+U0390AU:
+  <<: *tpu_default
+  PI_Code: "U0390AU"
+  excellent_force_range: [2.0, 9.0]
+  force_range: [2.0, 9.0]
+  temperature: 225
+
+U0395AU:
+  <<: *tpu_default
+  PI_Code: "U0395AU"
+  excellent_force_range: [3.0, 10.0]
+  force_range: [3.0, 10.0]
+  speed: 3.33 
