@@ -1,0 +1,112 @@
+name: Sync standards to Feishu webhook
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Materials to send
+        required: true
+        type: choice
+        options: [L1002, ALL]
+  workflow_run:
+    workflows: ["Release"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: feishu-standards-webhook
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install PyYAML==6.0.2
+      - name: Send official standards
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WEBHOOK: ${{ secrets.FEISHU_WEBHOOK_URL }}
+          BEARER: ${{ secrets.FEISHU_WEBHOOK_TOKEN }}
+          SCOPE: ${{ inputs.scope || 'ALL' }}
+        shell: python
+        run: |
+          import json
+          import math
+          import os
+          import subprocess
+          import tempfile
+          import time
+          import urllib.error
+          import urllib.request
+          import zipfile
+          from pathlib import Path
+          import yaml
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          def gh(*args):
+              return subprocess.check_output(["gh", *args], text=True)
+          def standards(tag):
+              with tempfile.TemporaryDirectory() as folder:
+                  gh("release", "download", tag, "-R", repo, "-p", "materials.zip", "-D", folder)
+                  with zipfile.ZipFile(Path(folder) / "materials.zip") as archive:
+                      if tag != "v" + str(json.loads(archive.read("manifest.json"))["version"]):
+                          raise ValueError(f"Version mismatch: {tag}")
+                      rows = {}
+                      for path in sorted(archive.namelist()):
+                          if not path.startswith("families/") or not path.endswith((".yaml", ".yml")):
+                              continue
+                          for key, spec in yaml.safe_load(archive.read(path)).items():
+                              if str(key).startswith("_"):
+                                  continue
+                              code = spec["PI_Code"].strip()
+                              lo, hi = spec["force_range"]
+                              if not code or code in rows or not all(type(n) in (int, float) and math.isfinite(n) for n in (lo, hi)) or lo > hi:
+                                  raise ValueError(f"Invalid standard: {tag} {path} {key}")
+                              rows[code] = (lo, hi)
+                      if not rows:
+                          raise ValueError(f"Empty release: {tag}")
+                      return rows
+
+          latest = json.loads(gh("api", f"repos/{repo}/releases/latest"))
+          tag = latest["tag_name"]
+          current = standards(tag)
+          scope = os.environ["SCOPE"]
+          known = dict(current)
+          if scope == "ALL":
+              # Reconcile removals even if an intermediate sync was missed.
+              pages = json.loads(gh("api", "--paginate", "--slurp", f"repos/{repo}/releases?per_page=100"))
+              releases = [r for page in pages for r in page if not r["draft"] and not r["prerelease"]]
+              baseline = "v2026.10.21.0"
+              starts = [r["published_at"] for r in releases if r["tag_name"] == baseline]
+              if not starts:
+                  raise ValueError("Initial official release missing: " + baseline)
+              for release in sorted(releases, key=lambda r: r["published_at"]):
+                  if starts[0] <= release["published_at"] <= latest["published_at"] and release["tag_name"] != tag:
+                      known.update(standards(release["tag_name"]))
+              known.update(current)
+          else:
+              known = {scope: current[scope]}
+
+          url = os.environ["WEBHOOK"].strip()
+          if not url.startswith("https://") or "/base/workflow/webhook/" not in url:
+              raise ValueError("Check FEISHU_WEBHOOK_URL")
+          headers = {"Content-Type": "application/json"}
+          if os.environ.get("BEARER"):
+              headers["Authorization"] = "Bearer " + os.environ["BEARER"].strip()
+          for code, (lo, hi) in sorted(known.items()):
+              payload = dict(pi_code=code, force_min=lo, force_max=hi, version=tag, active=code in current)
+              req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers=headers, method="POST")
+              try:
+                  with urllib.request.urlopen(req, timeout=30) as response:
+                      body = response.read()
+              except urllib.error.HTTPError as err:
+                  raise SystemExit(f"{code}: HTTP {err.code}. Check Feishu workflow logs and webhook settings.")
+              except OSError:
+                  raise SystemExit(f"{code}: network error. Check Feishu logs before rerunning.")
+              result = json.loads(body) if body.strip() else {}
+              if result.get("code", 0) not in (0, "0") or result.get("success") is False:
+                  raise SystemExit(f"{code}: webhook rejected request, code={result.get('code')}")
+              print(f"{tag} {code} POST accepted", flush=True)
+              time.sleep(1)
